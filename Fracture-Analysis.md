@@ -165,7 +165,7 @@ DATA_PATH = os.path.join('..', '..',
 OUT_FOLDER = 'Fracture_Analysis_Pipeline_results'
 ```
 
-### 1. Crack detection
+### 2. Crack detection
 
 ```python
 # crack detectors
@@ -196,7 +196,7 @@ cd_pipeline.write_results('crack_info_by_nodemap.txt')
 
 The crack detection output is written to a file named "crack_info_by_nodemap.txt". This file is used as input for the fracture analysis pipeline.
 
-### 2. Fracture analysis pipeline
+### 3. Fracture analysis pipeline
 
 We first need to specify integral properties and optimization properties. If either of these is set to None, it will be skipped during fracture analysis.
 
@@ -298,7 +298,7 @@ The pipeline can now be run on multiple kernels
 fa_pipeline.run(num_of_kernels=10)
 ```
 
-### Output reader and CSV writer
+### 4. Output reader and CSV writer
 
 The fracture analysis results saved in the txt-files folder can postprocessed into a single CSV file using our `OutputReader`-class. Here is an example:
 
