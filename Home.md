@@ -1,4 +1,4 @@
-# **Crack** Analysis Tool in **Py**thon - CrackPy 
+# Crack Analysis Tool in Python - CrackPy 
 
 The methodology for fatigue crack growth (fcg) experiments has not changed for decades and usually still relies on the concept that a 
 theoretical stress intensity factor is calculated with respect to a standardized specimen geometry, applied load, 
