@@ -27,5 +27,5 @@ pip install git+https://github.com/dlr-wf/crackpy.git@1.0.0
 ## Minimal example
 
 1. Download the nodemap DIC data from folder `test_data/crack_detection/Nodemaps` and the simulation data from `test_data/simulations/Nodemaps`
-2. Follow the description in ["Crack detection for a single nodemap"](Crack-detection#crack-detection-for-a-single-nodemap)
+2. Follow the description in [Crack detection for a single nodemap](Crack-detection#crack-detection-for-a-single-nodemap)
 3. Follow the description in [Fracture Analysis for a single nodemap](https://github.com/dlr-wf/crackpy/wiki/Fracture-Analysis#single-nodemap)
