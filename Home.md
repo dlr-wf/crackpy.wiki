@@ -126,7 +126,14 @@ pip install --upgrade git+https://github.com/dlr-wf/crackpy.git
 ```
 
 ## How to use?
-To check out how to use the package please read our [Wiki](https://github.com/dlr-wf/crackpy/wiki/home)
+Detailed instructions and examples on the usage of CrackPy can be found in the Wiki:
+It contains
+
+- [DIC control](https://github.com/dlr-wf/crackpy/wiki/DIC-control)
+- [Crack detection](https://github.com/dlr-wf/crackpy/wiki/Crack-detection)
+- [Explainable AI for crack detection](https://github.com/dlr-wf/crackpy/wiki/Explainable-AI-for-crack-detection)
+- [Fracture Analysis](https://github.com/dlr-wf/crackpy/wiki/Fracture-Analysis)
+- [Postprocessing](https://github.com/dlr-wf/crackpy/wiki/Postprocessing)
 
 ## License and Limitations
 The package is developed **for research only and must not be used for any production or specification purposes**. 
