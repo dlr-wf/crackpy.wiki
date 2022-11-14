@@ -134,6 +134,7 @@ The tutorials cover
 - [Crack detection](https://github.com/dlr-wf/crackpy/wiki/Crack-detection)
 - [Explainable AI for crack detection](https://github.com/dlr-wf/crackpy/wiki/Explainable-AI-for-crack-detection)
 - [Fracture Analysis](https://github.com/dlr-wf/crackpy/wiki/Fracture-Analysis)
+- [Simulations](https://github.com/dlr-wf/crackpy/wiki/Simulations)
 - [Postprocessing](https://github.com/dlr-wf/crackpy/wiki/Postprocessing)
 
 ## License and Limitations
