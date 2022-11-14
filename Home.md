@@ -126,8 +126,9 @@ pip install --upgrade git+https://github.com/dlr-wf/crackpy.git
 ```
 
 ## How to use?
-Detailed instructions and examples on the usage of CrackPy can be found in the Wiki:
-It contains
+Detailed instructions and examples on the usage of CrackPy can be found in the Wiki.
+
+The tutorials cover
 
 - [DIC control](https://github.com/dlr-wf/crackpy/wiki/DIC-control)
 - [Crack detection](https://github.com/dlr-wf/crackpy/wiki/Crack-detection)
