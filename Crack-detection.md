@@ -40,7 +40,7 @@ and initialize the crack detection
 det = CrackDetection(
     side='right',
     detection_window_size=30,
-    offset=(5, 0),
+    offset=(5, 0),  # use a negative offset if you analyze a left hand side cracktip
     angle_det_radius=10,
     device=torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')
 )
