@@ -53,7 +53,7 @@ while True:
 
     try:
         # Start MAPDL
-        mapdl = launch_mapdl(additional_switches='-smp', run_location=OUTPUT_PATH, nproc=5)
+        mapdl = launch_mapdl(run_location=OUTPUT_PATH, nproc=5)
 
         # Initialize CT simulation
         ansys_simulation = models.CTSimulation(mapdl)
