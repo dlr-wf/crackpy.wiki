@@ -5,6 +5,7 @@ We use the module to:
 - calculate actual SIFs
 - export results to txt
 - export results to vtk
+- convert nodemap & connection files to vtk
 
 # 1. Define names and initialize a GOM Project in CrackPy
 
@@ -88,3 +89,35 @@ Projected Crack Length: 'cracklength',
 Time Stamp: 'time',
 DMS: 'dms_1', 'dms_2', ... 
 ```
+
+# 6. Convert nodemap & connection files to vtk
+The exported nodemap.txt and connection.txt files from the GOM Aramis system can also be subsequently converted into the vtk ([Visualization Toolkit](https://kitware.github.io/vtk-examples/site/VTKFileFormats/)) format. Simply use the following code:
+
+```python
+# Imports
+import os
+from crackpy.fracture_analysis.data_processing import InputData
+from crackpy.structure_elements.data_files import Nodemap
+from crackpy.structure_elements.material import Material
+
+# Settings
+NODEMAP_FILE = 'Dummy2_WPXXX_DummyVersuch_2_dic_results_1_53.txt'
+CONNECTION_FILE = 'Dummy2_WPXXX_DummyVersuch_2_dic_results_1_53_connections.txt'
+NODEMAP_PATH = os.path.join('..', '..', 'test_data', 'crack_detection', 'Nodemaps')
+CONNECTION_PATH = os.path.join('..', '..', 'test_data', 'crack_detection', 'Connections')
+OUTPUT_PATH = os.path.join('..', '..', 'test_data', 'crack_detection', 'output', 'vtk')
+
+# Get nodemap data
+nodemap = Nodemap(name=NODEMAP_FILE, folder=NODEMAP_PATH)
+material = Material(E=72000, nu_xy=0.33, sig_yield=350)
+data = InputData(nodemap)
+data.set_connection_file(CONNECTION_FILE, folder=CONNECTION_PATH)
+data.calc_stresses(material)
+data.calc_eps_vm()
+mesh = data.to_vtk(OUTPUT_PATH)
+```
+The "data.to_vtk" method generates a vtk file or "pyvista.UnstructuredGrid" object containing mesh and facet data for analysis and visualisation of DIC results. The facet data includes displacement ( $u_{\mathrm{x}}$, $u_{\mathrm{y}}$, $u_{\mathrm{z}}$ ) and total strain data ( $\varepsilon_{\mathrm{xx}}$, $\varepsilon_{\mathrm{yy}}$, $\varepsilon_{\mathrm{xy}}$, $\varepsilon_{\mathrm{vm}}$, $\varepsilon_{\mathrm{1}}$, $\varepsilon_{\mathrm{2}}$ ) as well as stress data computed by Hooke's law ( $\sigma_{\mathrm{xx}}$, $\sigma_{\mathrm{yy}}$, $\sigma_{\mathrm{xy}}$, $\sigma_{\mathrm{vm}}$, $\sigma_{\mathrm{1}}$, $\sigma_{\mathrm{2}}$ ).
+
+A simple example of a vtk file imported into [ParaView](https://www.paraview.org/) is shown below.
+![ParaView_vtk](https://user-images.githubusercontent.com/106669240/215116551-a672a851-462f-4207-97df-104a5a0cf5ad.PNG)
+
