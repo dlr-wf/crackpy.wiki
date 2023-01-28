@@ -118,6 +118,23 @@ mesh = data.to_vtk(OUTPUT_PATH)
 ```
 The "data.to_vtk" method generates a vtk file or "pyvista.UnstructuredGrid" object containing mesh and facet data for analysis and visualisation of DIC results. The facet data includes displacement ( $u_{\mathrm{x}}$, $u_{\mathrm{y}}$, $u_{\mathrm{z}}$ ) and total strain data ( $\varepsilon_{\mathrm{xx}}$, $\varepsilon_{\mathrm{yy}}$, $\varepsilon_{\mathrm{xy}}$, $\varepsilon_{\mathrm{vm}}$, $\varepsilon_{\mathrm{1}}$, $\varepsilon_{\mathrm{2}}$ ) as well as stress data computed by Hooke's law ( $\sigma_{\mathrm{xx}}$, $\sigma_{\mathrm{yy}}$, $\sigma_{\mathrm{xy}}$, $\sigma_{\mathrm{vm}}$, $\sigma_{\mathrm{1}}$, $\sigma_{\mathrm{2}}$ ).
 
+Plotting the mesh in Python is then fairly straightforward.
+```python
+mesh.plot(scalars='eps_vm [%]',
+          clim=[0, 0.5],
+          cpos='xy',
+          cmap='jet',
+          show_bounds=True,
+          lighting=True,
+          show_scalar_bar=True,
+          scalar_bar_args={'vertical': True},
+          screenshot='eps_vm.png',
+          off_screen=True
+          )
+```
+![PyVista_nodemap](https://user-images.githubusercontent.com/106669240/215292468-29c1432c-b443-4826-818e-d7b20d3b367c.JPG)
+
+
 A simple example of a vtk file imported into [ParaView](https://www.paraview.org/) is shown below.
 ![ParaView_vtk](https://user-images.githubusercontent.com/106669240/215116551-a672a851-462f-4207-97df-104a5a0cf5ad.PNG)
 
