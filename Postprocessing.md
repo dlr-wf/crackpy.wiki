@@ -4,8 +4,8 @@ This class must be imported and initialized using
 
 ```python 
 # imports 
-from tom.analyis.fracture_analysis_tool.read import OutputReader
-import os  # we need this for path handling
+import os
+from crackpy.analyis.fracture_analysis_tool.read import OutputReader
 
 # initialization
 reader = OutputReader()
@@ -20,7 +20,7 @@ list_of_tags_to_read = ["CJP_results", "SIFs_integral"]
 
 for file in files:
     for tag in list_of_tags:
-        reader:read_tag_data(path = path_to_fat_output_files, filename=file, tag=tag)
+        reader.read_tag_data(path=path_to_fat_output_files, filename=file, tag=tag)
 ```
 
 Now, the reader stored a dictionary `reader.data` that refers for each fat-output-file-name to another dictionary for every tag that was read, i.e. tag_string -> tag_data. Additionally, the experimental data are always stored. 
@@ -28,6 +28,6 @@ Now, we can export the read data to csv. In many cases, it is easier to filter t
 
 ```python 
 filter_conditions = {"Force": (14900.0, 15100.0, "Crack_tip_x": (-25.2, -24.5)}
-reader.make_csv_from_results(files="all", output_path = os.path.join("path", "to", "csv_export"), 
+reader.make_csv_from_results(files="all", output_path=os.path.join("path", "to", "csv_export"), 
                              output_filename, tags="all", filter_condition=filter_conditions)
 ```
