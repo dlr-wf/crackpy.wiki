@@ -5,7 +5,7 @@ This class must be imported and initialized using
 ```python 
 # imports 
 import os
-from crackpy.fracture_analyis.read import OutputReader
+from crackpy.fracture_analysis.read import OutputReader
 
 # initialization
 reader = OutputReader()
