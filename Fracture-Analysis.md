@@ -103,7 +103,7 @@ input_data.calc_stresses(material)
 input_data.transform_data(ct.crack_tip_x, ct.crack_tip_y, ct.crack_tip_angle)
 ```
 
-This transformation is necessary to assure that the crack is standardized at coordinate $`(x,y)=(0, 0)`$ with an angle close to 0. Now, we run the fracture analysis
+This transformation is necessary to assure that the crack is standardized at coordinate $(x,y)=(0, 0)$ with an angle close to 0. Now, we run the fracture analysis
 
 ```python
 # fracture analysis
