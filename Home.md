@@ -14,7 +14,7 @@ well-suited to analyze (fatigue) cracks [**2, 3**].
 This Python package provides a pipeline, which takes an arbitrary number of DIC or simulation results and calculates various 
 fracture mechanical parameters.
 
-| ![Schematic overview](https://user-images.githubusercontent.com/95229148/201627506-cb5ff781-4caa-41d7-8c5a-4f5a229d8d45.png) |
+| ![Schematic overview](https://github.com/dlr-wf/crackpy/blob/aaa86a0d103e0cb542ed2f434c8ac98191760572/example_images/overview.png) |
 |:--:|
 | **_Schematic overview of data flow in CrackPy_** |
 
@@ -32,7 +32,7 @@ stress intensity factors which take effects of plasticity into account.
 The following graph shows an overview over the main CrackPy modules **structure elements**, **dic**, **simulation**, **crack detection**, and 
 **fracture analysis**.
 
-| ![CrackPy package overview](https://user-images.githubusercontent.com/95229148/201627692-cb111bc5-996c-4cd7-96b5-e27bca0df028.png) |
+| ![CrackPy package overview](https://github.com/dlr-wf/crackpy/blob/aaa86a0d103e0cb542ed2f434c8ac98191760572/example_images/overview_package.png) |
 |:--:|
 | **_Overview of main modules, functions and files in CrackPy_** |
 
@@ -57,13 +57,13 @@ the **fracture analysis** pipeline. Here we offer a wide range of methods and al
 
 Here is an example for the output plot of one single time step...
 
-| ![example output image](https://user-images.githubusercontent.com/95229148/201627958-e899efec-3743-446d-bb67-81393b81565d.png) |
+| ![example output image](https://github.com/dlr-wf/crackpy/blob/aaa86a0d103e0cb542ed2f434c8ac98191760572/example_images/example_image_output.png) |
 |:--:|
 | **_Example output for a single input_** |
 
 ... and an example how these methods can enable _hybrid approaches of mechanical and data-driven analysis_.
 
-| ![explanation](https://user-images.githubusercontent.com/95229148/201628764-3fd0c76e-33e2-492d-aeab-dca13cd5a9e3.gif) |
+| ![explanation](https://github.com/dlr-wf/crackpy/blob/aaa86a0d103e0cb542ed2f434c8ac98191760572/example_images/explanation.gif) |
 |:--:|
 | **_Various possible calculated stress intensity factors for a complete crack growth experiment. Each data point refers to one DIC measurement, i.e. one set of experimental displacements and strains_** |
 
