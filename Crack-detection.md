@@ -51,7 +51,7 @@ The attributes `side`, `detection_window_size`, and `offset` specify the window 
 
 ![window_size_offset_marks](https://user-images.githubusercontent.com/95229148/201631495-577fddca-8449-450f-b928-4d57b87ab02c.png)
 
-The `offset` is a tuple of the form `(offset_x, offset_y)`. `offset_x` denotes the distance between $`x=0`$ and the left edge of the detection window. `offset_y` denotes the vertical shift of the detection window's center from $`y=0`$. Both offset values can be negative. The squared detection window should not contain any \_`nan` \_values and exclude the specimen borders.
+The `offset` is a tuple of the form `(offset_x, offset_y)`. `offset_x` denotes the distance between $x=0$ and the left edge of the detection window. `offset_y` denotes the vertical shift of the detection window's center from $y=0$. Both offset values can be negative. The squared detection window should not contain any `NaN` values and exclude the specimen borders.
 
 The parameter `angle_det_radius` defines which radius around the crack tip position will be used to estimate the crack angle (see illustration below)
 
@@ -135,7 +135,7 @@ angle = angle_est.predict_angle(cp_segmentation_largest_region)
 print(f"Crack angle [deg]: {angle}")
 ```
 
-The figure on the left shows how the angle $`\alpha`$ is determined. For a straight path $`\alpha=0`$, here $`\alpha\approx -45^\circ`$. A circle with radius `angle_det_radius` and center at `ct_pixels` is created. The figure on the right shows how important the choice of the radius is. If chosen too small the angle estimaton is unstable due to instability of the linear regression. If chosen too large the estimated angle might have an undesired value.
+The figure on the left shows how the angle $\alpha$ is determined. For a straight path $\alpha=0$, here $\alpha\approx -45^\circ$. A circle with radius `angle_det_radius` and center at `ct_pixels` is created. The figure on the right shows how important the choice of the radius is. If chosen too small the angle estimaton is unstable due to instability of the linear regression. If chosen too large the estimated angle might have an undesired value.
 
 ![angle_radius](https://user-images.githubusercontent.com/95229148/201631672-6df2cf11-0e9c-4b35-9a1c-3cece9d82948.png)
 
