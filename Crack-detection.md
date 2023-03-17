@@ -15,6 +15,7 @@ import os
 
 import numpy as np
 import torch
+import matplotlib.pyplot as plt
 
 from crackpy.crack_detection.model import get_model
 from crackpy.crack_detection.utils.plot import plot_prediction
@@ -140,6 +141,22 @@ The figure on the left shows how the angle $`\alpha`$ is determined. For a strai
 
 ### Plot detection
 
+First, we can specify global plotting paramters like the color map or resolution
+```python
+# Set colormap and resolution
+plt.rcParams['image.cmap'] = 'coolwarm'
+plt.rcParams['figure.dpi'] = 300
+```
+
+Instead of a scientific colormap like 'coolwarm' or matplotlib's standard 'viridis', you are also free to specify colormaps matching GOM-Aramis as follows:
+```python
+# Set colormap similar to GOM-Aramis
+cm_jet = cm.get_cmap('jet', 512)
+aramis_cmap = ListedColormap(cm_jet(np.linspace(0.1, 0.9, 256)))
+cm.register_cmap(cmap=aramis_cmap, name='aramis')
+plt.rcParams['image.cmap'] = 'aramis'
+```
+
 Finally, we can plot the prediction results using
 
 ```python
@@ -170,8 +187,17 @@ First, we need to make the following imports
 ```python
 import os
 
+from matplotlib import pyplot as plt
+
 from crackpy.crack_detection.model import get_model
 from crackpy.crack_detection.pipeline.pipeline import CrackDetectionSetup, CrackDetectionPipeline
+```
+
+and can specify plotting parameters of our choice
+
+```python
+plt.rcParams['image.cmap'] = 'coolwarm'
+plt.rcParams['figure.dpi'] = 100
 ```
 
 We set the path for the input data (DIC _nodemaps_) `DATA_PATH` and the path where the output should be saved `OUTPUT_PATH`. The path for the input data should only contain _nodemaps_.
@@ -186,19 +212,20 @@ We load the trained neural networks (path and tip detector models) as follows
 
 ```python
 # crack detectors
-tip_detector = get_model('ParallelNets', map_location='cpu')
-path_detector = get_model('UNetPath', map_location='cpu')
+tip_detector = get_model('ParallelNets')
+path_detector = get_model('UNetPath')
 ```
 
-To finally setup the crack detection pipeline, we need to specify the `specimen_size`, the specimen's `sides`, which we want to run the detection on (only relevant for MT-specimen), the `detection_window_size` (i.e. the size of the field of view of the network), and the initial left-hand side position of the detection window (`start_offset`). This offset is automatically adjusted during the pipeline to account for the growing crack.
+To finally setup the crack detection pipeline, we need to specify the `specimen_size`, the specimen's `sides`, which we want to run the detection on (only relevant for MT-specimen), the `detection_window_size` (i.e. the size of the field of view of the network), and the initial left-hand side position of the detection window (`start_offset`). This offset is automatically adjusted during the pipeline to account for the growing crack. To guarantee that the window never runs over the specimen boundaries, a `detection_boundary` in the form of a tuple ('left', right', 'bottom', 'top') needs to be defined.
 
 ```python
 # setup
 det_setup = CrackDetectionSetup(
     specimen_size=160,
     sides=['right'],
-    detection_window_size=None,
-    start_offset=(0, 0)
+    detection_window_size=40,
+    detection_boundary=(0, 70, -35, 35),
+    start_offset=(5, 0)
 )
 ```
 
@@ -237,6 +264,8 @@ cd_pipeline.write_results()
 The output file "FAT_Input.txt" looks like this:
 | Filename | Crack Tip x \[mm\] | Crack Tip y \[mm\] | Crack Angle | Side |
 |----------|--------------------|--------------------|-------------|------|
-| Dummy2_WPXXX_DummyVersuch_2_dic_results_1_52.txt | 14.90 | 0.66 | -2.21 | right |
-| Dummy2_WPXXX_DummyVersuch_2_dic_results_1_53.txt | 14.90 | 0.66 | -2.21 | right |
+| Dummy2_WPXXX_DummyVersuch_2_dic_results_1_52.txt | 15.39 | 0.40 | -0.27 | right |
+| Dummy2_WPXXX_DummyVersuch_2_dic_results_1_53.txt | 15.87 | 0.40 | -0.01 | right |
+| Dummy2_WPXXX_DummyVersuch_2_dic_results_1_54.txt | 15.87 | 0.40 | -0.01 | right |
+| Dummy2_WPXXX_DummyVersuch_2_dic_results_1_55.txt | 15.87 | 0.40 | -0.01 | right |
 
