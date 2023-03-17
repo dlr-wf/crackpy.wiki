@@ -19,6 +19,8 @@ First, we need to import
 # imports
 import os
 
+from matplotlib import pyplot as plt
+
 from crackpy.fracture_analysis.analysis import FractureAnalysis
 from crackpy.fracture_analysis.data_processing import InputData, CrackTipInfo
 from crackpy.fracture_analysis.line_integration import IntegralProperties
@@ -119,6 +121,10 @@ analysis.run()
 In order to visualize the results, we can use the plot-module
 
 ```python
+# set colormap
+plt.rcParams['image.cmap'] = 'coolwarm'
+plt.rcParams['figure.dpi'] = 100
+
 # plot
 plot_sets = PlotSettings(background='eps_vm', cmap='jet', dpi=300)
 plotter = Plotter(path=os.path.join(OUT_FOLDER, 'plots'), fracture_analysis=analysis, plot_sets=plot_sets)
@@ -150,6 +156,8 @@ In the following, we apply the Fracture Analysis module to calculate SIFs for DI
 ```python
 import os
 
+from matplotlib import pyplot as plt
+
 from crackpy.fracture_analysis.line_integration import IntegralProperties
 from crackpy.fracture_analysis.optimization import OptimizationProperties
 from crackpy.fracture_analysis.read import OutputReader
@@ -163,6 +171,10 @@ from crackpy.structure_elements.material import Material
 DATA_PATH = os.path.join('..', '..',
                          'test_data', 'crack_detection', 'Nodemaps')
 OUT_FOLDER = 'Fracture_Analysis_Pipeline_results'
+
+# matplotlib settings
+plt.rcParams['image.cmap'] = 'coolwarm'
+plt.rcParams['figure.dpi'] = 300
 ```
 
 ### 2. Crack detection
@@ -177,6 +189,7 @@ det_setup = CrackDetectionSetup(
     specimen_size=160,
     sides=['right'],
     detection_window_size=50,
+    detection_boundary=(0, 70, -35, 35),
     start_offset=(0, 0)
 )
 
@@ -235,11 +248,7 @@ Then, we define the material properties and plot settings:
 
 ```python
 material = Material(E=72000, nu_xy=0.33, sig_yield=350)
-plot_sets = PlotSettings(background='eps_vm',
-                         min_value=0, max_value=0.0068,
-                         extend='max',
-                         cmap='jet',
-                         dpi=300)
+plot_sets = PlotSettings(background='eps_vm', min_value=0, max_value=0.0068, extend='max')
 ```
 
 We initialize the fracture analysis pipeline
