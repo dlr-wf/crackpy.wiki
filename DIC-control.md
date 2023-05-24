@@ -23,7 +23,7 @@ EXPERIMENT_NAME = "this_experiment"
 # Initialization
 
 material = Material(E=72000, nu_xy=0.33, sig_yield=350.0)
-gom_project = gom_utils.DicToCrackPy(gom_app=gom.app, gom_script=gom.script, project_name=PROJECT_NAME, specimen_name=SPECIMEN_NAME, experiment_namer=EXPERIMENT_NAME, material=material)
+gom_project = aramis_utils.DicToCrackPy(gom_app=gom.app, gom_script=gom.script, project_name=PROJECT_NAME, specimen_name=SPECIMEN_NAME, experiment_name=EXPERIMENT_NAME, material=material)
 ```
 
 # 2. Setup crack detection and detect actual crack tips
