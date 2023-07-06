@@ -19,7 +19,7 @@ files = os.listdir(path_to_fat_output_files)
 list_of_tags_to_read = ["CJP_results", "SIFs_integral"]
 
 for file in files:
-    for tag in list_of_tags:
+    for tag in list_of_tags_to_read:
         reader.read_tag_data(path=path_to_fat_output_files, filename=file, tag=tag)
 ```
 
