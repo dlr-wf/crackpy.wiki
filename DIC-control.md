@@ -138,3 +138,29 @@ mesh.plot(scalars='eps_vm [%]',
 A simple example of a vtk file imported into [ParaView](https://www.paraview.org/) is shown below.
 ![ParaView_vtk](https://user-images.githubusercontent.com/106669240/215116551-a672a851-462f-4207-97df-104a5a0cf5ad.PNG)
 
+
+The mesh can also be plotted using [matplotlib](https://matplotlib.org/).
+
+```python
+import matplotlib.pyplot as plt
+import matplotlib.tri as mtri
+from mpl_toolkits.axes_grid1 import make_axes_locatable
+import numpy as np
+
+plt.clf()
+fig = plt.figure(1)
+ax = fig.add_subplot(111)
+triang = mtri.Triangulation(data.coor_x, data.coor_y, data.connections[:, 2:])
+plot = ax.tricontourf(triang, data.eps_vm * 100.0, contour_vector, cmap='jet', extend='max')
+divider = make_axes_locatable(ax)
+cax = divider.append_axes("right", size="5%", pad=0.2)
+fig.colorbar(plot, ticks=label_vector, cax=cax, label='Von Mises eqv. strain [%]')
+ax.legend(loc='upper right')
+ax.set_xlabel('x [mm]')
+ax.set_ylabel('y [mm]')
+ax.axis('image')
+ax.tick_params(axis='x', pad=15)
+plt.savefig(os.path.join(OUTPUT_PATH, f"{NODEMAP_FILE[:-4]}.png"), bbox_inches='tight')
+```
+![Dummy2_WPXXX_DummyVersuch_2_dic_results_1_53_mpl](https://github.com/dlr-wf/crackpy/assets/106669240/e9c65918-9ecd-45fe-850a-326317932bce)
+
