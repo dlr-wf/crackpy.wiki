@@ -147,6 +147,10 @@ import matplotlib.tri as mtri
 from mpl_toolkits.axes_grid1 import make_axes_locatable
 import numpy as np
 
+num_colors = 120
+contour_vector = np.linspace(fmin, fmax, num_colors, endpoint=True)
+label_vector = np.linspace(fmin, fmax, 6, endpoint=True)
+
 plt.clf()
 fig = plt.figure(1)
 ax = fig.add_subplot(111)
