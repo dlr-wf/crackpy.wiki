@@ -147,6 +147,8 @@ import matplotlib.tri as mtri
 from mpl_toolkits.axes_grid1 import make_axes_locatable
 import numpy as np
 
+fmin = 0
+fmax = 0.5
 num_colors = 120
 contour_vector = np.linspace(fmin, fmax, num_colors, endpoint=True)
 label_vector = np.linspace(fmin, fmax, 6, endpoint=True)
