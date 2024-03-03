@@ -126,7 +126,7 @@ plt.rcParams['image.cmap'] = 'coolwarm'
 plt.rcParams['figure.dpi'] = 100
 
 # plot
-plot_sets = PlotSettings(background='eps_vm', cmap='jet', dpi=300)
+plot_sets = PlotSettings(background='eps_vm')
 plotter = Plotter(path=os.path.join(OUT_FOLDER, 'plots'), fracture_analysis=analysis, plot_sets=plot_sets)
 plotter.plot()
 ```
