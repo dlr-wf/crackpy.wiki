@@ -45,7 +45,7 @@ cd.plot(fname=NODEMAP_FILE[:-4] + '.png', folder=os.path.join(OUTPUT_PATH, 'crac
 ```
 
 This is an example of high-resolution digital image correlation data of the plastic zone of a fatigue crack in AA2024-T3 aluminium alloy:
-| <img src="https://github.com/dlr-wf/crackpy/assets/106669240/b7de27a1-2b1a-450e-8d8c-6c793c23a213" alt="Convergence animation" /> | <img src="https://github.com/dlr-wf/crackpy/assets/106669240/ce60fdbe-3879-4cd6-8fb0-6a5bff4a92de" alt="convergence plot"/> |
+| <img src="https://github.com/dlr-wf/crackpy/assets/106669240/506f51b6-6f26-4cbf-8ce3-023a3def15e4" alt="Convergence animation" /> | <img src="https://github.com/dlr-wf/crackpy/assets/106669240/ce60fdbe-3879-4cd6-8fb0-6a5bff4a92de" alt="convergence plot"/> |
 |:------------------------------------------------------------------------------:|:---------------------------------------------------------------------------------------------------------------:|
 |   **Convergence animation**         |            **Convergence plot**          |
 
