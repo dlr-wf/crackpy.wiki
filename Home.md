@@ -144,8 +144,9 @@ Detailed instructions and examples on the usage of CrackPy can be found in the W
 The tutorials cover
 
 - [DIC control](https://github.com/dlr-wf/crackpy/wiki/DIC-control)
-- [Crack detection (Line Intercept Method)](https://github.com/dlr-wf/crackpy/wiki/Crack-detection-(Line-Intercept-Method))
 - [Crack detection (AI)](https://github.com/dlr-wf/crackpy/wiki/Crack-detection-(AI))
+- [Crack detection (Line Intercept Method)](https://github.com/dlr-wf/crackpy/wiki/Crack-detection-(Line-Intercept-Method))
+- [Crack detection (Iterative crack tip correction)](https://github.com/dlr-wf/crackpy/wiki/Crack-detection-(Iterative-crack-tip-correction))
 - [Explainable AI for crack detection](https://github.com/dlr-wf/crackpy/wiki/Explainable-AI-for-crack-detection)
 - [Fracture Analysis](https://github.com/dlr-wf/crackpy/wiki/Fracture-Analysis)
 - [Simulations](https://github.com/dlr-wf/crackpy/wiki/Simulations)
