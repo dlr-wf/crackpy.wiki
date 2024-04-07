@@ -78,7 +78,7 @@ This function can adequately approximate the characteristic displacements. The c
 
 ![grafik](https://github.com/dlr-wf/crackpy/assets/106669240/78438c53-2641-43e2-b7ea-2a31bd8d0147)
 
-Then, the von Mises equivalent strain is mapped onto the reconstructed crack path. The crack tip is then simply estimated by the threshold `eps_vm_threshold`. 
+Then, the von Mises equivalent strain is mapped onto the reconstructed crack path. The crack tip is then simply estimated by the threshold `eps_vm_threshold`. Here, we recommend using the yield strength as a first approach ($\varepsilon_{\mathrm{eqv}} = R_{\mathrm{R,0.2}} / E$).
 
 Finally, we can plot the results together:
 
