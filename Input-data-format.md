@@ -139,4 +139,6 @@ We developed the following export script for Ansys Mechanical using [PyMAPDL](ht
         return grid
 ```
 
-For a full example see [01_finite_element_model.py](https://github.com/dlr-wf/crack_tip_correction_symbolic_regression/blob/main/01_finite_element_model.py)
+For a full example see:
+- PyAnsys: [01_finite_element_model.py](https://github.com/dlr-wf/crack_tip_correction_symbolic_regression/blob/main/01_finite_element_model.py)
+- Ansys Parametric Design Language (APDL): [04_nodedata_export.inp](https://github.com/dlr-wf/advanced_crack_tip_field_characterization/blob/main/CT/04_nodedata_export.inp)
