@@ -142,15 +142,17 @@ git+https://github.com/dlr-wf/crackpy.git
 Detailed instructions and examples on the usage of CrackPy can be found in the Wiki.
 
 The tutorials cover
-
-- [DIC control](https://github.com/dlr-wf/crackpy/wiki/DIC-control)
-- [Crack detection (AI)](https://github.com/dlr-wf/crackpy/wiki/Crack-detection-(AI))
-- [Crack detection (Line Intercept Method)](https://github.com/dlr-wf/crackpy/wiki/Crack-detection-(Line-Intercept-Method))
-- [Crack detection (Iterative crack tip correction)](https://github.com/dlr-wf/crackpy/wiki/Crack-detection-(Iterative-crack-tip-correction))
-- [Explainable AI for crack detection](https://github.com/dlr-wf/crackpy/wiki/Explainable-AI-for-crack-detection)
-- [Fracture Analysis](https://github.com/dlr-wf/crackpy/wiki/Fracture-Analysis)
-- [Simulations](https://github.com/dlr-wf/crackpy/wiki/Simulations)
-- [Postprocessing](https://github.com/dlr-wf/crackpy/wiki/Postprocessing)
+- [2.1 Getting started](https://github.com/dlr-wf/crackpy/wiki/2.1-Getting-started)
+- [3.1 Input data format](https://github.com/dlr-wf/crackpy/wiki/3.1-Input-data-format)
+- [3.2 DIC control](https://github.com/dlr-wf/crackpy/wiki/3.2-DIC-control)
+- [3.3 Plotting the data](https://github.com/dlr-wf/crackpy/wiki/3.3-Plotting-the-data)
+- [4.1 Crack detection (AI)](https://github.com/dlr-wf/crackpy/wiki/4.1-Crack-detection-(AI))
+- [4.2 Explainable AI for crack detection](https://github.com/dlr-wf/crackpy/wiki/4.2-Explainable-AI-for-crack-detection)
+- [4.3 Crack detection (Line Intercept Method)](https://github.com/dlr-wf/crackpy/wiki/4.3-Crack-detection-(Line-Intercept-Method))
+- [4.4 Crack detection (Iterative crack tip correction)](https://github.com/dlr-wf/crackpy/wiki/4.4-Crack-detection-(Iterative-crack-tip-correction))
+- [5.1 Fracture Analysis](https://github.com/dlr-wf/crackpy/wiki/5.1-Fracture-Analysis)
+- [5.2 Postprocessing](https://github.com/dlr-wf/crackpy/wiki/5.2-Postprocessing)
+- [6.1 Simulations](https://github.com/dlr-wf/crackpy/wiki/6.1-Simulations)
 
 ## License and Limitations
 The package is developed **for research only and must not be used for any production or specification purposes**. 
