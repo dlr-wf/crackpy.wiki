@@ -79,7 +79,7 @@ mechanics community. This is why we aim to make them easily accessible and appli
 
 References:
 
-1. **ASTM International E-647** Standard Test Method for Measurement of Fatigue Crack Growth Rates
+1. **ASTM International E-647** Standard Test Method for Measurement of Fatigue Crack Growth Rates [https://doi.org/10.1520/E0647-23A](https://doi.org/10.1520/E0647-23A)
 2. **Roux et al. (2006)** Stress intensity factor measurement from digital image correlation: 
    post-processing and integrated approaches. 
    _International Journal of Fracture 140: 141-157_ 
