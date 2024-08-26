@@ -138,6 +138,12 @@ Or add the repository to your `requirements.txt`:
 git+https://github.com/dlr-wf/crackpy.git
 ```
 
+The package is also available on PyPI, so you can install it directly using pip:
+```
+pip install crackpy
+```
+
+
 ## How to use?
 Detailed instructions and examples on the usage of CrackPy can be found in the Wiki.
 
