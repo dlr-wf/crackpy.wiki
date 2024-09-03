@@ -159,6 +159,7 @@ The tutorials cover
 - [5.1 Fracture Analysis](https://github.com/dlr-wf/crackpy/wiki/5.1-Fracture-Analysis)
 - [5.2 Postprocessing](https://github.com/dlr-wf/crackpy/wiki/5.2-Postprocessing)
 - [6.1 Simulations](https://github.com/dlr-wf/crackpy/wiki/6.1-Simulations)
+- [7.1 Interactive visualisation](https://github.com/dlr-wf/crackpy/wiki/7.1-Interactive-visualisation)
 
 ## License and Limitations
 The package is developed **for research only and must not be used for any production or specification purposes**. 
